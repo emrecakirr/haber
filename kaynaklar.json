@@ -1,0 +1,42 @@
+{
+ "haberKaynaklari": [
+  {"id": "trt", "ad": "TRT Haber", "urls": ["https://www.trthaber.com/sondakika_articles.rss", "https://news.google.com/rss/search?q=site:trthaber.com+when:1d&hl=tr&gl=TR&ceid=TR:tr"]},
+  {"id": "aa", "ad": "Anadolu Ajansı", "urls": ["https://www.aa.com.tr/tr/rss/default?cat=guncel", "https://news.google.com/rss/search?q=site:aa.com.tr+when:1d&hl=tr&gl=TR&ceid=TR:tr"]},
+  {"id": "ntv", "ad": "NTV", "urls": ["https://www.ntv.com.tr/son-dakika.rss", "https://www.ntv.com.tr/gundem.rss", "https://news.google.com/rss/search?q=site:ntv.com.tr+when:1d&hl=tr&gl=TR&ceid=TR:tr"]},
+  {"id": "cnnturk", "ad": "CNN Türk", "urls": ["https://www.cnnturk.com/feed/rss/all/news", "https://news.google.com/rss/search?q=site:cnnturk.com+when:1d&hl=tr&gl=TR&ceid=TR:tr"]},
+  {"id": "haberturk", "ad": "Habertürk", "urls": ["https://www.haberturk.com/rss", "https://news.google.com/rss/search?q=site:haberturk.com+when:1d&hl=tr&gl=TR&ceid=TR:tr"]},
+  {"id": "hurriyet", "ad": "Hürriyet", "urls": ["https://www.hurriyet.com.tr/rss/anasayfa", "https://news.google.com/rss/search?q=site:hurriyet.com.tr+when:1d&hl=tr&gl=TR&ceid=TR:tr"]},
+  {"id": "sozcu", "ad": "Sözcü", "urls": ["https://www.sozcu.com.tr/feeds-son-dakika", "https://news.google.com/rss/search?q=site:sozcu.com.tr+when:1d&hl=tr&gl=TR&ceid=TR:tr"]},
+  {"id": "cumhuriyet", "ad": "Cumhuriyet", "urls": ["https://www.cumhuriyet.com.tr/rss/son_dakika.xml", "https://news.google.com/rss/search?q=site:cumhuriyet.com.tr+when:1d&hl=tr&gl=TR&ceid=TR:tr"]},
+  {"id": "sabah", "ad": "Sabah", "urls": ["https://www.sabah.com.tr/rss/sondakika.xml", "https://www.sabah.com.tr/rss/anasayfa.xml", "https://news.google.com/rss/search?q=site:sabah.com.tr+when:1d&hl=tr&gl=TR&ceid=TR:tr"]},
+  {"id": "bbc", "ad": "BBC Türkçe", "urls": ["https://feeds.bbci.co.uk/turkce/rss.xml", "https://news.google.com/rss/search?q=site:bbc.com/turkce+when:1d&hl=tr&gl=TR&ceid=TR:tr"]},
+  {"id": "dw", "ad": "DW Türkçe", "urls": ["https://rss.dw.com/rdf/rss-tur-all", "https://news.google.com/rss/search?q=site:dw.com/tr+when:1d&hl=tr&gl=TR&ceid=TR:tr"]},
+  {"id": "euronews", "ad": "Euronews", "urls": ["https://tr.euronews.com/rss", "https://news.google.com/rss/search?q=site:tr.euronews.com+when:1d&hl=tr&gl=TR&ceid=TR:tr"]},
+  {"id": "google", "ad": "Google Haberler", "urls": ["https://news.google.com/rss?hl=tr&gl=TR&ceid=TR:tr"]}
+ ],
+ "turkKanallari": [
+  {"kanal": "trthaber", "ad": "TRT Haber", "yedek": "wQyRme4Sans"},
+  {"kanal": "NTV", "ad": "NTV", "yedek": "pqq5c6k70kk"},
+  {"kanal": "cnnturk", "ad": "CNN Türk", "yedek": "VB1VUdgyqr4"},
+  {"kanal": "haberturktv", "ad": "Habertürk", "yedek": "1wvjxUyLdS8"},
+  {"kanal": "haberglobal", "ad": "Haber Global", "yedek": "EqoCJ8BPxtE"},
+  {"kanal": "SozcuTelevizyonu", "ad": "Sözcü TV", "yedek": "BugIR8BcbWw"},
+  {"kanal": "ahaber", "ad": "A Haber", "yedek": "NyvpouuC3EA"},
+  {"kanal": "tgrthaber", "ad": "TGRT Haber", "yedek": "WX29nlgdqho"},
+  {"kanal": "tv100", "ad": "TV100", "yedek": "BGNSgRD_rmg"},
+  {"kanal": "krtcanli", "ad": "KRT", "yedek": ""}
+ ],
+ "yabanciKanallar": [
+  {"kanal": "aljazeeraenglish", "ad": "Al Jazeera", "yedek": "gCNeDWCI0vo"},
+  {"kanal": "CNN", "ad": "CNN", "yedek": "GotlA1KKWoo"},
+  {"kanal": "skynews", "ad": "Sky News", "yedek": "k6hRL0F2aok"},
+  {"kanal": "dwnews", "ad": "DW News", "yedek": "LuKwFajn37U"},
+  {"kanal": "France24_en", "ad": "France 24", "yedek": "HvZt-nh9sGg"},
+  {"kanal": "markets", "ad": "Bloomberg", "yedek": "QB5BNdBFujE"},
+  {"kanal": "nbcnews", "ad": "NBC News", "yedek": "GjyqH4l9f0o"},
+  {"kanal": "abcnews", "ad": "ABC News", "yedek": "KQhNZQ_Uag8"},
+  {"kanal": "trtworld", "ad": "TRT World", "yedek": "inJSphFFhaw"},
+  {"kanal": "channelnewsasia", "ad": "CNA", "yedek": "-PWMxjBgr0k"},
+  {"kanal": "WION", "ad": "WION", "yedek": "8iBLUs-McGw"}
+ ]
+}
