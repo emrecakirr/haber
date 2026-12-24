@@ -74,6 +74,7 @@ dialog::backdrop{background:#000a}
 dialog h2{font-size:22px;margin-bottom:10px}
 dialog table{width:100%;border-collapse:collapse;font-size:15px}td{padding:6px 0;border-bottom:1px solid var(--line)}td+td{text-align:right}
 dialog button{margin-top:16px;background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:4px}
+.home{color:inherit;text-decoration:none;font-size:30px;line-height:1;width:44px;height:44px;display:grid;place-items:center;flex:none}header .home{margin:-6px -12px -6px -12px}
 .tabs{display:none}
 .touch .hit{display:none}
 @media(max-width:1000px){
@@ -92,9 +93,9 @@ ol{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
-<main id="left"><div class="tabs" data-k="tv"><button data-v="tr">Türk kanalları</button><button data-v="dn">Yabancı kanallar</button></div></main>
+<main id="left"><div class="tabs" data-k="tv"><a class="home" href="/" aria-label="Siteye dön" hidden>‹</a><button data-v="tr">Türk kanalları</button><button data-v="dn">Yabancı kanallar</button></div></main>
 <div id="right">
- <header><h1>Haber Ekranı</h1><span id="date"></span><time id="clock"></time><button id="stat">Yükleniyor</button></header>
+ <header><a class="home" href="/" aria-label="Siteye dön" title="Siteye dön" hidden>‹</a><h1>Haber Ekranı</h1><span id="date"></span><time id="clock"></time><button id="stat">Yükleniyor</button></header>
  <div class="tabs" data-k="nw"><button data-v="live">Anlık haberler</button><button data-v="top">Günün en önemlileri</button></div>
  <section aria-label="Anlık haberler">
   <div class="head"><h2>Anlık haberler</h2><div class="seg" id="seg"><button data-f="all" aria-pressed="true">Tümü</button><button data-f="imp" aria-pressed="false">Yalnız önemliler</button></div></div>
@@ -111,9 +112,9 @@ ol{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
 const $=s=>document.querySelector(s), store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 
-const WEB=location.hostname!=='localhost',TOUCH=matchMedia('(pointer:coarse)').matches;if(TOUCH)document.body.classList.add('touch');
+const WEB=location.hostname!=='localhost',TOUCH=matchMedia('(pointer:coarse)').matches;if(WEB)for(const h of document.querySelectorAll('.home'))h.hidden=false;if(TOUCH)document.body.classList.add('touch');
 const small=matchMedia('(max-width:1000px)'),tab=(k,v)=>{document.body.dataset[k]=v;store.set('tab-'+k,v);for(const b of document.querySelectorAll(`.tabs[data-k=${k}] button`))b.setAttribute('aria-pressed',b.dataset.v===v)};
-for(const t of document.querySelectorAll('.tabs')){tab(t.dataset.k,store.get('tab-'+t.dataset.k,t.children[0].dataset.v));t.onclick=e=>{const v=e.target.dataset.v;if(v){tab(t.dataset.k,v);panes.forEach(p=>p.vis())}}}
+for(const t of document.querySelectorAll('.tabs')){tab(t.dataset.k,store.get('tab-'+t.dataset.k,t.querySelector('button').dataset.v));t.onclick=e=>{const v=e.target.dataset.v;if(v){tab(t.dataset.k,v);panes.forEach(p=>p.vis())}}}
 /* ---------- saat ---------- */
 const tick=()=>{const n=new Date();$('#clock').textContent=n.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});$('#date').textContent=n.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'})};
 tick();setInterval(tick,1000);
