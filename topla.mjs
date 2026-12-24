@@ -7,7 +7,18 @@ const ent=s=>s.replace(/&(#x?[\da-f]+|\w+);/gi,(m,e)=>{if(e[0]!=='#')return N[e]
 const un=s=>/<!\[CDATA\[/.test(s)?s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1').trim():ent(s).trim();
 const strip=s=>ent(s.replace(/<[^>]*>/g,' ')).replace(/\s+/g,' ').trim();
 const url=u=>{try{const x=new URL(u.trim());return /^https?:$/.test(x.protocol)?x.href:''}catch{return''}};
+function telegram(f,b){   // herkese açık kanalın web önizlemesi
+ const out=[],lim=f.kat?72:30;
+ for(const x of new TextDecoder().decode(b).split('tgme_widget_message_wrap').slice(1)){
+  const id=(x.match(/data-post="([\w]+\/\d+)"/)||[])[1],p=Date.parse((x.match(/<time[^>]+datetime="([^"]+)"/)||[])[1]),h=(x.match(/tgme_widget_message_text[^>]*>([\s\S]*?)<\/div>/)||[])[1];
+  if(!id||!p||!h||now-p>lim*H)continue;
+  const L=h.replace(/<br\s*\/?>/g,'\n').split('\n').map(strip).filter(l=>/[a-zçğıöşü]{3}/i.test(l)&&!/^https?:\S+$/.test(l));
+  if(!L.length||/^(channel|the (owner|account))\b/i.test(L[0]))continue;
+  const t=L[0].replace(/https?:\S+/g,'').trim();if(t.length<12)continue;
+  out.push({t:t.length>150?t.slice(0,147).replace(/\s\S*$/,'')+'…':t,l:'https://t.me/'+id,p:Math.min(p,now),s:f.ad,im:'',d:L.slice(1).join(' ').slice(0,260),g:0})}
+ return out}
 function parse(f,b){
+ if(f.tg)return telegram(f,b);
  const enc=(new TextDecoder('latin1').decode(b.slice(0,200)).match(/encoding=["']([\w-]+)/)||[])[1]||'utf-8';
  let s;try{s=new TextDecoder(enc).decode(b)}catch{s=new TextDecoder().decode(b)}
  const out=[];
@@ -16,9 +27,9 @@ function parse(f,b){
   let t=strip(tag('title')),l=url(tag('link'))||url(ent((x.match(/<link[^>]+href=["']([^"']+)/i)||[])[1]||''))||url(tag('guid')),p=Date.parse(tag('pubDate','dc:date','published','updated'));
   if(!t||!l||!p)return;
   if(p>now+3e5&&p<now+3.1*H)p-=3*H;
-  p=Math.min(p,now);if(now-p>30*H)return;
+  p=Math.min(p,now);if(now-p>(f.kat?72:30)*H)return;
   const g=l.includes('news.google.com');let src=f.ad;
-  if(g){t=t.replace(/\s+[-–|]\s+[^-–|]+$/,'');if(f.id==='google')src=tag('source')||src}
+  if(g){t=t.replace(/\s+[-–|]\s+[^-–|]+$/,'');if(f.id==='google'||f.id==='ghava')src=tag('source')||src}
   const raw=tag('description','summary');
   const im=url(ent((x.match(/<(?:enclosure|media:content|media:thumbnail)[^>]+url=["']([^"']+)/i)||raw.match(/<img[^>]+src=["']([^"']+)/)||[])[1]||tag('image')));
   out.push({t,l,p,s:src,im,d:g?'':strip(raw).slice(0,260),g:f.id==='google'?rank+1:0})});
@@ -26,7 +37,7 @@ function parse(f,b){
 const feeds={_at:now};
 await Promise.all(cfg.haberKaynaklari.map(async f=>{
  let best=[];
- for(const u of f.urls){try{const i=parse(f,await get(u));if(i.length>best.length)best=i;if(i.some(x=>now-x.p<12*H))break}catch(e){console.log(f.id,u.slice(0,60),String(e.message||e))}}
+ for(const u of f.urls){try{const i=parse(f,await get(u));if(i.length>best.length)best=i;if(i.some(x=>now-x.p<(f.kat?72:12)*H))break}catch(e){console.log(f.id,u.slice(0,60),String(e.message||e))}}
  feeds[f.id]=best.slice(0,120);console.log(f.id,best.length)}));
 const live={};
 await Promise.all([...cfg.turkKanallari,...cfg.yabanciKanallar].map(async c=>{
