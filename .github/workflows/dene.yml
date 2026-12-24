@@ -1,0 +1,9 @@
+name: dene
+on: {push: {branches: [deneme]}}
+permissions: {contents: read}
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node dene.mjs
