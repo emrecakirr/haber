@@ -246,16 +246,18 @@ class Pane{
   const box=this.q('.chips'),on=box.querySelector('[aria-pressed=true]');if(on)box.scrollLeft=on.offsetLeft-box.offsetLeft-60;
   this.msg(c?'':'Şu an açılabilen canlı yayın yok.')}
  msg(t){const m=this.q('.msg');m.hidden=!t;m.textContent=t}
- go(c){this.cur=c;this.left=this.secs;this.wait=0;if(c&&this.yt?.loadVideoById)this.seen()?this.yt.loadVideoById(c.v):this.yt.cueVideoById(c.v);this.ui()}
+ go(c){this.cur=c;this.left=this.secs;this.wait=0;if(c&&this.yt&&(c.alt||this.isAlt))this.start();else if(c&&this.yt?.loadVideoById)this.seen()?this.yt.loadVideoById(c.v):this.yt.cueVideoById(c.v);this.ui()}
  step(d){const l=this.ok();if(!l.length)return this.go(null);const i=l.indexOf(this.cur);this.go(l[(i<0?0:i+d+l.length)%l.length])}
- fail(){if(!this.cur)return;const l=this.ok(),i=l.indexOf(this.cur);this.bad.set(this.cur.kanal,this.cur.v);const n=this.ok();this.go(n.length?n[Math.max(0,i)%n.length]:null)}
+ fail(){if(!this.cur)return;if(this.cur.uc&&!this.cur.alt){this.cur.alt=true;return this.go(this.cur)}const l=this.ok(),i=l.indexOf(this.cur);this.bad.set(this.cur.kanal,this.cur.v);const n=this.ok();this.go(n.length?n[Math.max(0,i)%n.length]:null)}
  setSound(on){
   if(on)for(const p of panes)if(p!==this&&p.sound)p.setSound(false);
   this.sound=on;this.left=this.secs;if(this.yt?.mute){on?(this.yt.unMute(),this.yt.setVolume(100),this.yt.playVideo()):this.yt.mute()}this.ui()}
  start(){
   if(!this.cur)return;
-  this.yt=new YT.Player('yt-'+this.id,{width:'100%',height:'100%',videoId:this.cur.v,playerVars:{autoplay:this.seen()?1:0,mute:1,controls:TOUCH?1:0,playsinline:1,rel:0,disablekb:1,origin:location.origin},
-   events:{onReady:()=>{this.yt.mute();if(this.yt.getVideoData?.().video_id!==this.cur?.v)this.go(this.cur);this.ready=true;if(this.seen())this.yt.playVideo()},onError:()=>this.fail(),onStateChange:e=>{if(e.data===1)this.wait=0;if(e.data===0)this.fail()}}})}
+  this.ready=false;this.wait=0;const alt=this.isAlt=!!this.cur.alt;
+  if(this.yt){try{this.yt.destroy()}catch{}const d=el('div');d.id='yt-'+this.id;this.q('.slot').replaceChildren(d)}
+  const yt=this.yt=new YT.Player('yt-'+this.id,{width:'100%',height:'100%',videoId:alt?'live_stream':this.cur.v,playerVars:{...(alt?{channel:this.cur.uc}:{}),autoplay:this.seen()?1:0,mute:1,controls:TOUCH?1:0,playsinline:1,rel:0,disablekb:1,origin:location.origin},
+   events:{onReady:()=>{if(yt!==this.yt)return;if(!this.sound)yt.mute();this.ready=true;if(!alt&&yt.getVideoData?.().video_id!==this.cur?.v)this.go(this.cur);if(this.seen())yt.playVideo()},onError:()=>{if(yt===this.yt)this.fail()},onStateChange:e=>{if(yt!==this.yt)return;if(e.data===1){this.wait=0;if(yt.getVideoData?.().isLive===false)this.fail()}if(e.data===0)this.fail()}}})}
  seen(){return !small.matches||document.body.dataset.tv===this.id}
  vis(){if(this.ready)this.seen()?this.yt.playVideo():this.yt.pauseVideo()}
  tick(){
@@ -264,8 +266,8 @@ class Pane{
   const s=this.yt.getPlayerState?.();if(TOUCH&&s===2)return;if(s!==1){this.wait=(this.wait||0)+1;if(this.wait===6)this.yt.playVideo();if(this.wait>20)this.fail();return}
   const hold=this.sound||this.paused;if(!hold&&--this.left<=0)this.step(1);
   this.q('.prog i').style.width=hold?'0':100*(1-this.left/this.secs)+'%'}
- live(map){for(const c of this.all){const v=map[c.kanal];if(v!=null)c.v=v}
-  if(this.yt){if(!this.cur||!this.ok().includes(this.cur))this.step(1);else if(this.ready&&!this.sound&&this.yt.getVideoData?.().video_id!==this.cur.v)this.go(this.cur);else this.ui()}else{if(!this.ok().includes(this.cur))this.cur=this.ok()[0];this.ui();if(window.YT?.Player)this.start()}}
+ live(map){for(const c of this.all){const v=map[c.kanal];if(v!=null){if(v&&v!==c.v)c.alt=false;c.v=v}}
+  if(this.yt){if(!this.cur||!this.ok().includes(this.cur))this.step(1);else if(this.ready&&!this.sound&&!this.isAlt&&this.yt.getVideoData?.().video_id!==this.cur.v)this.go(this.cur);else this.ui()}else{if(!this.ok().includes(this.cur))this.cur=this.ok()[0];this.ui();if(window.YT?.Player)this.start()}}
 }
 async function live(){try{const m=await(await fetch(WEB?'veri/live.json?'+Math.floor(Date.now()/6e4):'/api/live')).json();panes.forEach(p=>p.live(m))}catch(e){console.warn(e)}setTimeout(live,10*6e4)}
 window.onYouTubeIframeAPIReady=()=>panes.forEach(p=>p.start());

@@ -15,28 +15,28 @@
   {"id": "google", "ad": "Google Haberler", "urls": ["https://news.google.com/rss?hl=tr&gl=TR&ceid=TR:tr"]}
  ],
  "turkKanallari": [
-  {"kanal": "trthaber", "ad": "TRT Haber", "yedek": "wQyRme4Sans"},
-  {"kanal": "NTV", "ad": "NTV", "yedek": "pqq5c6k70kk"},
-  {"kanal": "cnnturk", "ad": "CNN Türk", "yedek": "VB1VUdgyqr4"},
-  {"kanal": "haberturktv", "ad": "Habertürk", "yedek": "1wvjxUyLdS8"},
-  {"kanal": "haberglobal", "ad": "Haber Global", "yedek": "EqoCJ8BPxtE"},
-  {"kanal": "SozcuTelevizyonu", "ad": "Sözcü TV", "yedek": "BugIR8BcbWw"},
-  {"kanal": "ahaber", "ad": "A Haber", "yedek": "NyvpouuC3EA"},
-  {"kanal": "tgrthaber", "ad": "TGRT Haber", "yedek": "WX29nlgdqho"},
-  {"kanal": "tv100", "ad": "TV100", "yedek": "BGNSgRD_rmg"},
-  {"kanal": "krtcanli", "ad": "KRT", "yedek": ""}
+  {"kanal": "trthaber", "ad": "TRT Haber", "yedek": "wQyRme4Sans", "uc": "UCBgTP2LOFVPmq15W-RH-WXA"},
+  {"kanal": "NTV", "ad": "NTV", "yedek": "pqq5c6k70kk", "uc": "UC9TDTjbOjFB9jADmPhSAPsw"},
+  {"kanal": "cnnturk", "ad": "CNN Türk", "yedek": "VB1VUdgyqr4", "uc": "UCV6zcRug6Hqp1UX_FdyUeBg"},
+  {"kanal": "haberturktv", "ad": "Habertürk", "yedek": "1wvjxUyLdS8", "uc": "UCn6dNfiRE_Xunu7iMyvD7AA"},
+  {"kanal": "haberglobal", "ad": "Haber Global", "yedek": "EqoCJ8BPxtE", "uc": "UCtc-a9ZUIg0_5HpsPxEO7Qg"},
+  {"kanal": "SozcuTelevizyonu", "ad": "Sözcü TV", "yedek": "BugIR8BcbWw", "uc": "UCOulx_rep5O4i9y6AyDqVvw"},
+  {"kanal": "ahaber", "ad": "A Haber", "yedek": "NyvpouuC3EA", "uc": "UCKQhfw-lzz0uKnE1fY1PsAA"},
+  {"kanal": "tgrthaber", "ad": "TGRT Haber", "yedek": "WX29nlgdqho", "uc": "UCzgrZ-CndOoylh2_e72nSBQ"},
+  {"kanal": "tv100", "ad": "TV100", "yedek": "BGNSgRD_rmg", "uc": "UCndsdUW_oPLqpQJY9J8oIRg"},
+  {"kanal": "krtcanli", "ad": "KRT", "yedek": "41-LMyNVDVU", "uc": "UCVKWwHoLwUMMa80cu_1uapA"}
  ],
  "yabanciKanallar": [
-  {"kanal": "aljazeeraenglish", "ad": "Al Jazeera", "yedek": "gCNeDWCI0vo"},
-  {"kanal": "CNN", "ad": "CNN", "yedek": "GotlA1KKWoo"},
-  {"kanal": "skynews", "ad": "Sky News", "yedek": "k6hRL0F2aok"},
-  {"kanal": "dwnews", "ad": "DW News", "yedek": "LuKwFajn37U"},
-  {"kanal": "France24_en", "ad": "France 24", "yedek": "HvZt-nh9sGg"},
-  {"kanal": "markets", "ad": "Bloomberg", "yedek": "QB5BNdBFujE"},
-  {"kanal": "nbcnews", "ad": "NBC News", "yedek": "GjyqH4l9f0o"},
-  {"kanal": "abcnews", "ad": "ABC News", "yedek": "KQhNZQ_Uag8"},
-  {"kanal": "trtworld", "ad": "TRT World", "yedek": "inJSphFFhaw"},
-  {"kanal": "channelnewsasia", "ad": "CNA", "yedek": "-PWMxjBgr0k"},
-  {"kanal": "WION", "ad": "WION", "yedek": "8iBLUs-McGw"}
+  {"kanal": "aljazeeraenglish", "ad": "Al Jazeera", "yedek": "gCNeDWCI0vo", "uc": "UCNye-wNBqNL5ZzHSJj3l8Bg"},
+  {"kanal": "CNN", "ad": "CNN", "yedek": "GotlA1KKWoo", "uc": "UCupvZG-5ko_eiXAupbDfxWw"},
+  {"kanal": "skynews", "ad": "Sky News", "yedek": "k6hRL0F2aok", "uc": "UCoMdktPbSTixAyNGwb-UYkQ"},
+  {"kanal": "dwnews", "ad": "DW News", "yedek": "LuKwFajn37U", "uc": "UCknLrEdhRCp1aegoMqRaCZg"},
+  {"kanal": "France24_en", "ad": "France 24", "yedek": "HvZt-nh9sGg", "uc": "UCQfwfsi5VrQ8yKZ-UWmAEFg"},
+  {"kanal": "markets", "ad": "Bloomberg", "yedek": "QB5BNdBFujE", "uc": "UCIALMKvObZNtJ6AmdCLP7Lg"},
+  {"kanal": "nbcnews", "ad": "NBC News", "yedek": "GjyqH4l9f0o", "uc": "UCeY0bbntWzzVIaj2z3QigXg"},
+  {"kanal": "abcnews", "ad": "ABC News", "yedek": "KQhNZQ_Uag8", "uc": "UCBi2mrWuNuyYy4gbM6fU18Q"},
+  {"kanal": "trtworld", "ad": "TRT World", "yedek": "inJSphFFhaw", "uc": "UC7fWeaHhqgM4Ry-RMpM2YYw"},
+  {"kanal": "channelnewsasia", "ad": "CNA", "yedek": "-PWMxjBgr0k", "uc": "UC83jt4dlz1Gjl58fzQrrKZg"},
+  {"kanal": "WION", "ad": "WION", "yedek": "8iBLUs-McGw", "uc": "UC_gUM8rL-Lrg6O3adPW9K1g"}
  ]
 }
