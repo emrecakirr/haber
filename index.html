@@ -176,7 +176,7 @@ const toks=t=>[...new Set(low(t).replace(/['’`][a-zçğıöşü]+/g,'').split(
 const KEY=[[4,/deprem|tsunami|patlama|darbe girişim|nükleer|savaş ilan|suikast|uçak düştü|uçağı düştü|şehit (oldu|düştü|haberi)|terör saldırı|katliam|sokağa çıkma yasağı|olağanüstü hal/],
 [3,/saldırı|füze|vuruldu|can kaybı|hayatını kaybetti|öldü|\bölü\b|yangın|sel felaketi|çatışma|ateşkes|istifa|tutukland|asgari ücret|faiz karar|enflasyon|seçim sonuç|görevden al|rehin|bombala/],
 [2,/cumhurbaşkanı|erdoğan|özel['’ ]|bakanlığı|merkez bankası|gözaltı|operasyon|tbmm|meclis|nato|birleşmiş milletler|avrupa birliği|trump|putin|netanyahu|gazze|iran|ukrayna|suriye|mahkeme|kaza|emekli|zam |dolar|seçim|yaptırım|salgın|msb|savunma/]];
-const JUNK=/burç|kaç yaşında|nereli|kimdir|saat kaçta|hangi kanalda|ne zaman (başlıyor|çıkacak|oynanacak)|nasıl yapılır|tarifi|reyting|galeri|foto|çekiliş|bulmaca|şans topu|çılgın sayısal|muhtemel 11|izle\b|indirim|aktüel|bim |a101|son bölüm|fragman|rüyada|transfer|magazin/;
+const JUNK=/deprem mi oldu|son depremler|burç|kaç yaşında|nereli|kimdir|saat kaçta|hangi kanalda|ne zaman (başlıyor|çıkacak|oynanacak)|nasıl yapılır|tarifi|reyting|galeri|foto|çekiliş|bulmaca|şans topu|çılgın sayısal|muhtemel 11|izle\b|indirim|aktüel|bim |a101|son bölüm|fragman|rüyada|transfer|magazin/;
 const AIR=/havacılık|havayolu|hava yolları|\buçak|uçağı|uçuş|havalimanı|havaalanı|\bthy\b|pegasus|\bajet|\bpilot|helikopter|tusaş|\bkaan['’ ](?:uça|savaş|ın)|hürjet|kızılelma|airbus|boeing|f-16|f-35|s-400/;
 const INC=/kaza|düştü|düşen|çakıldı|acil iniş|zorunlu iniş|pistten çık|kırım|yangın|türbülans|arıza|kuş çarp|çarpış|vuruldu|crash|emergency|divert|abort|incident|accident|collision|collid|runway excursion|engine (fire|bang|failure)|shoots? down|turbulence|smoke|evacuat|ditch|grounded|strike/;
 const AK=[[4,/uça(k|ğı) düştü|çakıldı|crash|killed|fatal|shoots? down|yere indir|grounded/],[3,/acil iniş|zorunlu iniş|pistten çık|emergency|abort|collision|collid|ditch|s-400|kaza|grev|iflas/],[2,/\bthy\b|türk hava yolları|pegasus|\bajet|tusaş|\bkaan\b|hürjet|kızılelma|havelsan|baykar|sipariş|teslim|shgm|dhmi|faa\b|easa|divert|rekor/]];
@@ -203,6 +203,7 @@ function build(){
   const junk=c.it.filter(i=>JUNK.test(low(i.t))).length/c.it.length;
   let s=Math.min(6,(n-1)*1.3)+k+(g<=10?2:g<=25?1:0)-(junk>=.5?5:0);
   if(n<2)s=Math.min(s,4.9);else if(n<3)s=Math.min(s,7.9);   // tek/iki kaynak "kritik" olamaz
+  if(n<2&&/\/(yerel-haberler|yerel-gundem)\//.test(f.l))s=Math.min(s,-3);   // tek kaynaklı ilçe haberleri akışı doldurmasın
   c.s=s;c.lv=lv(s);
   if(c.air){let a=0;for(const[v,q]of AK)if(q.test(txt)){a=v;break}c.inc=INC.test(txt);a=Math.max(k,a)+Math.min(6,(n-1)*1.3)-(junk>=.5||/hisse|borsa|hedef fiyat|bilet fiyat|kampanya/.test(txt)?4:0);c.as=n<2?Math.min(a,4.9):n<3?Math.min(a,7.9):a}}
  return cl}
@@ -296,6 +297,7 @@ class Pane{
  seen(){return !small.matches||document.body.dataset.tv===this.id&&!document.body.classList.contains('notv')}
  vis(){if(this.ready)this.seen()?this.yt.playVideo():this.yt.pauseVideo()}
  tick(){
+  if(!this.cur&&this.yt&&(this.rest=(this.rest||0)+1)>90){this.rest=0;this.bad.clear();this.step(1)}
   if(!this.ready||!this.cur||!this.seen())return;
   if(TOUCH&&this.yt.isMuted){const on=!this.yt.isMuted();if(on!==this.sound){this.sound=on;this.left=this.secs;this.ui()}}
   const s=this.yt.getPlayerState?.();if(TOUCH&&s===2)return;if(s!==1){this.wait=(this.wait||0)+1;if(this.wait===6)this.yt.playVideo();if(this.wait>20)this.fail();return}
