@@ -17,7 +17,8 @@ function telegram(f,b){   // herkese açık kanalın web önizlemesi
   const t=L[0].replace(/https?:\S+/g,'').trim();if(t.length<12)continue;
   out.push({t:t.length>150?t.slice(0,147).replace(/\s\S*$/,'')+'…':t,l:'https://t.me/'+id,p:Math.min(p,now),s:f.ad,im:'',d:L.slice(1).join(' ').slice(0,260),g:0})}
  return out}
-function parse(f,b){
+const {grupla,benzer}=new Function(await readFile('puan.js','utf8')+';return{grupla,benzer}')();
+function parse(f,b,enEski=(f.kat?72:30)*H){
  if(f.tg)return telegram(f,b);
  const enc=(new TextDecoder('latin1').decode(b.slice(0,200)).match(/encoding=["']([\w-]+)/)||[])[1]||'utf-8';
  let s;try{s=new TextDecoder(enc).decode(b)}catch{s=new TextDecoder().decode(b)}
@@ -27,9 +28,9 @@ function parse(f,b){
   let t=strip(tag('title')),l=url(tag('link'))||url(ent((x.match(/<link[^>]+href=["']([^"']+)/i)||[])[1]||''))||url(tag('guid')),p=Date.parse(tag('pubDate','dc:date','published','updated'));
   if(!t||!l||!p)return;
   if(p>now+3e5&&p<now+3.1*H)p-=3*H;
-  p=Math.min(p,now);if(now-p>(f.kat?72:30)*H)return;
+  p=Math.min(p,now);if(now-p>enEski)return;
   const g=l.includes('news.google.com');let src=f.ad;
-  if(g){t=t.replace(/\s+[-–|]\s+[^-–|]+$/,'');if(f.id==='google'||f.id==='ghava')src=tag('source')||src}
+  if(g){t=t.replace(/\s+[-–|]\s+[^-–|]+$/,'');if(f.id==='google'||/^g(hava|tek|yz|gun)$/.test(f.id))src=tag('source')||src}
   const raw=tag('description','summary');
   const im=url(ent((x.match(/<(?:enclosure|media:content|media:thumbnail)[^>]+url=["']([^"']+)/i)||raw.match(/<img[^>]+src=["']([^"']+)/)||[])[1]||tag('image')));
   out.push({t,l,p,s:src,im,d:g?'':strip(raw).slice(0,260),g:f.id==='google'?rank+1:0})});
@@ -47,6 +48,19 @@ await Promise.all([...cfg.turkKanallari,...cfg.yabanciKanallar].map(async c=>{
   else if(s.includes('"externalId"'))live[c.kanal]=''}catch(e){console.log(c.kanal,String(e.message||e))}}));
 console.log(live);
 if(!Object.values(feeds).some(v=>v.length))throw Error('Hiçbir kaynağa ulaşılamadı; eski sayfa yayında kalıyor.');
+// Haftanın önemli haberleri: önceki yayındaki dosyayı alır, bugünü ekler, eksik günleri Google Haberler'den tamamlar.
+const gun=p=>new Date(p+3*H).toISOString().slice(0,10),bekle=ms=>new Promise(r=>setTimeout(r,ms));
+let eski={};try{eski=JSON.parse(new TextDecoder().decode(await get('https://cakiremre.com/haber/veri/hafta.json'))).gunler||{}}catch(e){console.log('hafta: ilk kayıt',String(e.message||e))}
+const gunler={};for(let i=0;i<7;i++){const g=gun(now-i*24*H);gunler[g]=eski[g]||{tam:false,h:[]}}
+const ekle=(cl,enAz)=>{for(const c of cl.filter(c=>c.gen&&c.src.length>=enAz&&c.hs>=5).sort((a,b)=>b.hs-a.hs)){const G=gunler[gun(c.p)];if(!G)continue;
+ const x={t:c.t.slice(0,170),l:c.l,p:c.p,n:c.src.length,h:+c.hs.toFixed(1)},k=G.h.findIndex(y=>benzer(x.t,y.t));if(k<0)G.h.push(x);else if(G.h[k].h<x.h)G.h[k]=x}
+ for(const G of Object.values(gunler))G.h=G.h.sort((a,b)=>b.h-a.h).slice(0,8)};
+ekle(grupla(cfg.haberKaynaklari.filter(f=>!f.kat).flatMap(f=>feeds[f.id].map(i=>({...i})))),3);
+const Q=['deprem OR saldırı OR patlama OR yangın OR kaza','cumhurbaşkanı OR bakanlığı OR TBMM OR "merkez bankası" OR "asgari ücret"','ABD OR Rusya OR Ukrayna OR İsrail OR İran OR Suriye OR NATO'];
+for(const g of Object.keys(gunler).slice(1)){if(gunler[g].tam)continue;
+ try{const s=[],son=gun(Date.parse(g)+24*H);for(const q of Q){s.push(...parse({id:'ggun',ad:'Google Haberler'},await get('https://news.google.com/rss/search?q='+encodeURIComponent(`(${q}) after:${g} before:${son}`)+'&hl=tr&gl=TR&ceid=TR:tr'),9*24*H));await bekle(2500)}
+  ekle(grupla(s),4);gunler[g].tam=s.length>50;console.log('hafta',g,s.length,gunler[g].h.slice(0,3).map(x=>x.n+' '+x.t.slice(0,60)).join(' | '))}catch(e){console.log('hafta',g,String(e.message||e));break}}
+const bilgi={};try{const x=new TextDecoder().decode(await get('https://www.tcmb.gov.tr/kurlar/today.xml')),k=c=>+(x.match(new RegExp(`CurrencyCode="${c}"[\\s\\S]*?<ForexBuying>([\\d.]+)`))||[])[1]||0;Object.assign(bilgi,{usd:k('USD'),eur:k('EUR'),tarih:(x.match(/Tarih="([^"]+)/)||[])[1]});console.log('kur',bilgi)}catch(e){console.log('kur',String(e.message||e))}
 await mkdir('site/veri',{recursive:true});
-await writeFile('site/veri/feeds.json',JSON.stringify(feeds));await writeFile('site/veri/live.json',JSON.stringify(live));
-for(const f of['index.html','kaynaklar.json','manifest.json','ikon.png'])await copyFile(f,'site/'+f);
+await writeFile('site/veri/feeds.json',JSON.stringify(feeds));await writeFile('site/veri/hafta.json',JSON.stringify({gunler}));await writeFile('site/veri/bilgi.json',JSON.stringify(bilgi));await writeFile('site/veri/live.json',JSON.stringify(live));
+for(const f of['index.html','puan.js','kaynaklar.json','manifest.json','ikon.png'])await copyFile(f,'site/'+f);
