@@ -1,3 +1,3 @@
-import {readFile} from 'node:fs/promises';
-const U=[...new Set(JSON.parse(await readFile('kaynaklar.json','utf8')).haberKaynaklari.flatMap(f=>f.urls.filter(u=>!u.includes('news.google'))))].concat(['https://www.webtekno.com/rss.xml','https://shiftdelete.net/feed','https://www.donanimhaber.com/rss/tum','https://www.log.com.tr/feed/','https://webrazzi.com/feed/','https://www.teknoblog.com/feed/','https://www.chip.com.tr/rss','https://the-decoder.com/feed/','https://techcrunch.com/feed/','https://www.theverge.com/rss/index.xml','https://www.tcmb.gov.tr/kurlar/today.xml','https://api.open-meteo.com/v1/forecast?latitude=39.93&longitude=32.86&current=temperature_2m']);
-await Promise.all(U.map(async u=>{try{const r=await fetch(u,{headers:{origin:'https://cakiremre.com','user-agent':'Mozilla/5.0 Chrome/143.0'},signal:AbortSignal.timeout(20000)});const a=r.headers.get('access-control-allow-origin');await r.body?.cancel();if(a)console.log('R',r.status,a,u)}catch(e){}}));console.log('R bitti',U.length);
+import {readFile} from 'node:fs/promises';import {gzipSync} from 'node:zlib';
+await import('./topla.mjs');
+for(const f of['feeds','hafta','bilgi']){const b=gzipSync(await readFile(`site/veri/${f}.json`)).toString('base64');for(let i=0;i<b.length;i+=8000)console.log(`@@${f}@${b.slice(i,i+8000)}`)}
