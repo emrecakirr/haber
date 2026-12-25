@@ -265,7 +265,7 @@ bilgi();
 let hv=null,hz=0,imza='';
 async function hafta(){
  if(Date.now()-hz>6e5){hz=Date.now();try{hv=await(await fetch(UZAK+'hafta.json',{cache:'no-cache'})).json()}catch{hz=Date.now()-54e4}}
- const now=Date.now(),L=[];for(const g of Object.values(hv?.gunler||{}))for(const x of g.h)L.push(x);
+ const now=Date.now(),L=[];for(const g of Object.values(hv?.gunler||{}))for(const x of g.h)if(!JUNK.test(low(x.t)))L.push(x);
  for(const c of clusters)if(c.gen&&c.src.length>=3&&c.hs>=5)L.push({t:c.t,l:c.l,p:c.p,n:c.src.length,h:c.hs});
  const sec=[],gun={},say={};for(const x of L.filter(x=>now-x.p<7*864e5).sort((a,b)=>b.h-a.h)){const d=new Date(x.p).toDateString();if((gun[d]||0)>=4||sec.some(y=>benzer(x.t,y.t)))continue;const T=toks(x.t);if(T.some(w=>say[w]>=2&&!/^\d/.test(w)))continue;for(const w of T)say[w]=(say[w]||0)+1;gun[d]=(gun[d]||0)+1;sec.push(x);if(sec.length>=16)break}
  const im=sec.map(x=>x.l).join();if(!sec.length||im===imza)return;imza=im;
